@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>희성이 바보</title>
+
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#0f1a33;
+      --card: rgba(255,255,255,.08);
+      --stroke: rgba(255,255,255,.14);
+      --text: #eaf0ff;
+      --muted: rgba(234,240,255,.7);
+      --accent: #7c5cff;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 20%, rgba(124,92,255,.35), transparent 55%),
+        radial-gradient(900px 500px at 80% 30%, rgba(0,200,255,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+    }
+
+    .card{
+      width:min(680px, 92vw);
+      padding: 28px 22px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--stroke);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      text-align:center;
+    }
+
+    /* 처음에는 아주 작게 */
+    #title{
+      margin: 2px 0 14px;
+      font-size: 12px; /* font-size로 글자 크기 변경 가능 */ /* [web:14] */
+      letter-spacing: .02em;
+      opacity: .85;
+      transition: font-size .28s ease, opacity .28s ease, transform .28s ease;
+      user-select:none;
+    }
+
+    /* 버튼 누르면 아주 크게 */
+    .big #title{
+      font-size: clamp(52px, 10vw, 120px); /* 화면에 맞춰 크게 */
+      opacity: 1;
+      transform: translateY(4px);
+    }
+
+    .hint{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    button{
+      border: 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #2bd9ff);
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 25px rgba(124,92,255,.25);
+      transition: transform .12s ease, filter .12s ease;
+    }
+    button:hover{ filter: brightness(1.05); }
+    button:active{ transform: translateY(1px) scale(.99); }
+  </style>
+</head>
+
+<body>
+  <main class="card" id="app">
+    <h1 id="title">희성이 바보</h1>
+    <button id="toggle">크게/작게</button>
+  </main>
+
+  <script>
+    const app = document.getElementById('app');
+    document.getElementById('toggle').addEventListener('click', () => {
+      app.classList.toggle('big');
+    });
+  </script>
+</body>
+</html>
